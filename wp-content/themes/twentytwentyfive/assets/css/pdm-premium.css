@@ -46,6 +46,8 @@ html {
     box-sizing: border-box;
     margin: 0 !important;
     padding: 0 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
 }
 
 *, *:before, *:after {
@@ -58,6 +60,8 @@ body {
     color: var(--pdm-text) !important;
     margin: 0 !important;
     padding: 0 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     --wp--style--root--padding-top: 0px !important;
@@ -73,7 +77,8 @@ body {
 .wp-site-blocks > :first-child,
 .wp-site-blocks > header.wp-block-template-part,
 header.wp-block-template-part,
-.wp-block-template-part {
+.wp-block-template-part,
+header {
     margin-top: 0 !important;
     margin-block-start: 0 !important;
     padding-top: 0 !important;
