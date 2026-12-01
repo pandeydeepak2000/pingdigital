@@ -15,10 +15,10 @@
 			<div class="pdm-card-body">
 				<!-- wp:post-terms {"term":"category","className":"pdm-post-category"} /-->
 				<!-- wp:post-title {"isLink":true,"fontSize":"large"} /-->
-				<!-- wp:post-excerpt {"moreText":"Read Complete Playbook →"} /-->
+				<!-- wp:post-excerpt {"moreText":"Read the guide →","excerptLength":24} /-->
 				<div class="pdm-card-footer">
-					<!-- wp:post-author-name {"isLink":true} /-->
-					<!-- wp:post-date {"isLink":true} /-->
+					<!-- wp:post-author-name {"isLink":false} /-->
+					<!-- wp:post-date {"format":"M j, Y"} /-->
 				</div>
 			</div>
 		</div>

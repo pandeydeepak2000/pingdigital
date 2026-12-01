@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+/* Fonts are enqueued from functions.php (pdm-fonts) instead of a render-blocking @import. */
 
 /* ==========================================================================
    PING DIGITAL MARKETING (pingdigitalmarketing.com) - 2026 DESIGN SYSTEM
@@ -229,7 +229,7 @@ a:hover {
 }
 
 .pdm-brand-sub {
-    font-size: 0.65rem !important;
+    font-size: 0.7rem !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.14em !important;
@@ -1314,11 +1314,302 @@ a:hover {
     }
 
     .pdm-brand-sub {
-        font-size: 0.6rem !important;
+        font-size: 0.68rem !important;
         letter-spacing: 0.12em !important;
     }
 
     .pdm-footer {
         padding: 3rem 1.15rem 1.75rem !important;
+    }
+}
+
+/* ==========================================================================
+   2026-12 UPDATE: HOME TOPICS, ARTICLE TOOLS, RELATED POSTS, ADS, FOOTER
+   ========================================================================== */
+
+/* Home hero: topic shortcuts instead of metric claims */
+.pdm-hero-topics {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin: 0.5rem auto 0;
+    max-width: 820px;
+}
+
+.pdm-hero-topics a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.55rem 1.1rem;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1px solid var(--pdm-border);
+    box-shadow: var(--pdm-shadow-sm);
+    color: var(--pdm-text) !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pdm-hero-topics a:hover,
+.pdm-hero-topics a:focus-visible {
+    border-color: var(--pdm-primary);
+    box-shadow: var(--pdm-shadow-md);
+    transform: translateY(-1px);
+}
+
+/* Card "Read the guide" link: comfortable tap target */
+.pdm-card-body .wp-block-post-excerpt .wp-block-post-excerpt__more-link {
+    min-height: 44px !important;
+}
+
+/* Reading time + updated date */
+.pdm-post-intro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0 0 1.5rem;
+    font-size: 0.9rem;
+    color: var(--pdm-muted);
+    font-weight: 600;
+}
+
+.pdm-post-intro span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* Table of contents */
+.pdm-toc {
+    margin: 0 0 2.25rem;
+    padding: 1.1rem 1.35rem;
+    background: #ffffff;
+    border: 1px solid var(--pdm-border);
+    border-radius: var(--pdm-radius-sm);
+    box-shadow: var(--pdm-shadow-sm);
+}
+
+.pdm-toc summary {
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--pdm-text);
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+}
+
+.pdm-toc ol {
+    margin: 0.75rem 0 0 !important;
+    padding-left: 1.25rem !important;
+}
+
+.pdm-toc li {
+    margin: 0.35rem 0 !important;
+    padding-left: 0.2rem !important;
+    font-size: 0.98rem !important;
+    line-height: 1.5 !important;
+}
+
+.pdm-toc a {
+    display: inline;
+    line-height: 1.9;
+    color: var(--pdm-primary-dark) !important;
+    text-decoration: none !important;
+}
+
+.pdm-toc a:hover {
+    text-decoration: underline !important;
+}
+
+.pdm-single-content h2[id] {
+    scroll-margin-top: 90px;
+}
+
+/* Tables inside articles scroll horizontally on phones instead of overflowing */
+.pdm-single-content .pdm-table-wrap {
+    -webkit-overflow-scrolling: touch;
+}
+
+.pdm-single-content .pdm-table {
+    min-width: 520px;
+}
+
+.pdm-single-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* In-article ad */
+.pdm-ad-slot {
+    margin: 2rem 0;
+    min-height: 120px;
+    text-align: center;
+}
+
+.pdm-ad-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pdm-muted);
+    margin-bottom: 0.35rem;
+}
+
+/* Author box link styling */
+.pdm-author-info a {
+    color: var(--pdm-primary-dark) !important;
+    font-weight: 600;
+}
+
+/* Related posts */
+.pdm-related {
+    margin: 3rem 0 1rem;
+}
+
+.pdm-single-content h2.pdm-related-title::after {
+    display: none;
+}
+
+.pdm-related-title {
+    font-size: 1.5rem !important;
+    margin: 0 0 1.25rem !important;
+}
+
+.pdm-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.pdm-related-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--pdm-border);
+    border-radius: var(--pdm-radius-sm);
+    overflow: hidden;
+    text-decoration: none !important;
+    box-shadow: var(--pdm-shadow-sm);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pdm-related-card:hover {
+    box-shadow: var(--pdm-shadow-md);
+    transform: translateY(-2px);
+}
+
+.pdm-related-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+
+.pdm-related-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.9rem 1rem 1.1rem;
+}
+
+.pdm-related-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--pdm-text);
+}
+
+.pdm-related-meta {
+    font-size: 0.82rem;
+    color: var(--pdm-muted);
+}
+
+/* Footer actions (RSS + email) */
+.pdm-footer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 1rem;
+}
+
+.pdm-footer-actions a {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-decoration: none !important;
+    text-align: center;
+    word-break: break-word;
+}
+
+.pdm-footer-ghost-btn {
+    padding: 0.7rem 1rem;
+    border-radius: var(--pdm-radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #e2e8f0 !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.pdm-footer-ghost-btn:hover {
+    border-color: var(--pdm-cyan);
+    color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+    .pdm-hero-banner {
+        padding: 1.75rem 1rem 1rem !important;
+    }
+
+    .pdm-hero-badge {
+        font-size: 0.72rem !important;
+        margin-bottom: 0.9rem !important;
+    }
+
+    .pdm-hero-title {
+        font-size: 1.9rem !important;
+        margin-bottom: 0.9rem !important;
+    }
+
+    .pdm-hero-sub {
+        font-size: 1rem !important;
+        margin-bottom: 1.25rem !important;
+    }
+
+    .pdm-hero-topics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+
+    .pdm-hero-topics a {
+        justify-content: center;
+        font-size: 0.86rem;
+        padding: 0.5rem 0.6rem;
+    }
+
+    .pdm-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pdm-related-card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .pdm-related-thumb {
+        flex: 0 0 38%;
+    }
+
+    .pdm-related-thumb img {
+        height: 100%;
     }
 }

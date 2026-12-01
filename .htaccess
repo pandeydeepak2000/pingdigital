@@ -1,5 +1,5 @@
 # ==========================================================================
-# TopBlogTech Enterprise Security Hardening
+# Ping Digital Marketing - Security & Performance
 # ==========================================================================
 
 # 1. Disable Directory Browsing
@@ -59,6 +59,16 @@ Options -Indexes
     ExpiresByType image/gif "access plus 1 year"
     ExpiresByType image/webp "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    # Pages, feeds, sitemaps and ads.txt must stay fresh: new posts and edits
+    # should show up immediately for visitors, Googlebot and AdSense crawlers.
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/plain "access plus 1 hour"
+    ExpiresByType text/xml "access plus 1 hour"
+    ExpiresByType application/xml "access plus 1 hour"
+    ExpiresByType application/rss+xml "access plus 1 hour"
+    ExpiresByType application/json "access plus 0 seconds"
 </IfModule>
 
 # BEGIN WordPress

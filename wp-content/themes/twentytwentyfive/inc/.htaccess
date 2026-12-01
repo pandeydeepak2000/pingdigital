@@ -1,0 +1,6 @@
+# Source files for the content seeder; not meant to be browsed directly.
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.html$">
+        Require all denied
+    </FilesMatch>
+</IfModule>

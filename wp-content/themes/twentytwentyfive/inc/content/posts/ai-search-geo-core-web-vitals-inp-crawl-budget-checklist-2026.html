@@ -1,0 +1,316 @@
+<!-- PDM-META {"title":"Core Web Vitals & Technical SEO Checklist 2026: INP, LCP, CLS and Crawl Budget Explained","slug":"ai-search-geo-core-web-vitals-inp-crawl-budget-checklist-2026","category":"ai-search-geo","excerpt":"Core Web Vitals and technical SEO checklist for 2026: what INP, LCP and CLS mean, the good thresholds from Google, how to measure them, and fixes that work.","image_label":"Core Web Vitals Checklist"} -->
+<!-- wp:paragraph -->
+<p>Core Web Vitals are three Google metrics that measure how fast your main content appears (LCP), how quickly your page responds to clicks and taps (INP), and how stable the layout is while it loads (CLS). To pass, a page needs LCP of 2.5 seconds or less, INP of 200 milliseconds or less, and CLS of 0.1 or less for at least 75% of real visits.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Speed is only part of the picture: if Google cannot crawl and index your pages, fast pages still will not show up. This Core Web Vitals and technical SEO checklist explains each metric, how to measure it with free tools, the fixes that usually move the numbers, and the crawling and indexing basics, with WordPress tips throughout.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What are Core Web Vitals in 2026?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Core Web Vitals are part of Google's page experience signals. Great content still matters more than a perfect score, but slow and jumpy pages frustrate visitors, which hurts leads and sales regardless of rankings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The set changed in March 2024, when Google replaced First Input Delay (FID) with Interaction to Next Paint (INP). FID only measured the delay before the browser started handling your first interaction. INP looks at interactions throughout the whole visit, so it is a much stricter test of how responsive a page feels.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">LCP: Largest Contentful Paint</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>LCP measures how long it takes for the largest visible element, usually a hero image, featured image or big heading, to render. Good is 2.5 seconds or less, needs improvement is up to 4 seconds, and anything slower is poor. In practice, LCP tells you when a visitor feels the page has actually loaded.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">INP: Interaction to Next Paint</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>INP measures the time between a user action (a click, tap or key press) and the next frame the browser paints in response. Good is 200 milliseconds or less, and above 500 milliseconds is poor. A slow INP is that annoying moment when you tap a menu button and nothing seems to happen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">CLS: Cumulative Layout Shift</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>CLS measures how much visible content unexpectedly moves around. Good is 0.1 or less, and above 0.25 is poor. CLS is the reason you sometimes click the wrong link because an ad or image loaded late and pushed everything down.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="pdm-table-wrap"><table class="pdm-table"><thead><tr><th>Metric</th><th>What it measures</th><th>Good threshold</th><th>Most common fix</th></tr></thead><tbody><tr><td>LCP</td><td>Loading of main content</td><td>≤ 2.5 s</td><td>Compress and prioritise the hero image, faster hosting and caching</td></tr><tr><td>INP</td><td>Responsiveness to input</td><td>≤ 200 ms</td><td>Remove or delay heavy JavaScript, break up long tasks</td></tr><tr><td>CLS</td><td>Visual stability</td><td>≤ 0.1</td><td>Set image dimensions, reserve space for ads and embeds</td></tr><tr><td>TTFB (supporting)</td><td>Server response time</td><td>≤ 0.8 s (guideline)</td><td>Page caching, better hosting, a CDN</td></tr></tbody></table></div>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to measure Core Web Vitals: field data vs lab data</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Before fixing anything, understand the two kinds of data you will see. <strong>Field data</strong> comes from real Chrome users visiting your site, collected in the Chrome UX Report (CrUX) over a rolling 28-day window. This is what Google uses for its page experience assessment. <strong>Lab data</strong> comes from a simulated test on one device and network, which is useful for debugging but is not what real visitors experience.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Because field data is a 28-day rolling window, a fix you ship today will take a few weeks to fully show up. Do not panic if the numbers do not change overnight.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">The free tools to use</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>PageSpeed Insights</strong> (pagespeed.web.dev): enter a URL and you get both field data from CrUX (if your page has enough traffic) at the top and a Lighthouse lab test below. Always check the mobile tab first.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Search Console Core Web Vitals report</strong>: groups similar URLs and labels them Good, Needs improvement or Poor for mobile and desktop. Use it to find which templates (blog posts, product pages, category pages) have problems across the whole site.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Chrome DevTools</strong>: the Performance panel shows live LCP, INP and CLS values as you interact with your own page, and highlights the elements responsible. The Lighthouse panel runs the same lab audit as PageSpeed Insights.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:html -->
+<div class="pdm-callout"><h4>💡 Quick tip</h4><p>Lighthouse cannot measure INP directly because nobody is clicking during a lab test. It reports Total Blocking Time (TBT) instead, which is a useful proxy: if TBT is high, your INP in the field is likely to suffer too.</p></div>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to fix LCP (slow loading)</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First find your LCP element; PageSpeed Insights names it in the diagnostics. On most blogs and business sites it is the featured image or hero banner, so these fixes focus on images and the server.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Size images correctly.</strong> Do not upload a 4000-pixel photo for a 1200-pixel slot. Resize before uploading, and let WordPress serve responsive sizes through the srcset it generates automatically.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Use modern formats.</strong> WebP and AVIF are usually much smaller than JPEG or PNG at similar quality. WordPress supports both, and image optimisation plugins can convert your existing library.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Never lazy-load the LCP image.</strong> Lazy-loading is great for images further down the page, but it delays the hero image. Recent WordPress versions try to skip lazy-loading for the first large image, but some themes and plugins override this, so check.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Prioritise the hero image.</strong> Adding <code>fetchpriority="high"</code> to the LCP image tells the browser to fetch it early. If the image is a CSS background, consider switching it to a normal image tag so the browser can discover it sooner.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Reduce render-blocking CSS and JavaScript.</strong> Defer non-critical scripts, remove unused plugin CSS, and inline only the small amount of CSS needed for the top of the page.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Speed up the server.</strong> A slow Time to First Byte delays everything. Use full-page caching (WP Super Cache, W3 Total Cache or your host's built-in cache), a CDN such as Cloudflare's free plan, and a current PHP version.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Fonts and LCP</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If your LCP element is a heading, web fonts may be the bottleneck. Use one or two font families with only the weights you need, host them locally, preload the main font file, and use <code>font-display: swap</code> so text appears immediately in a fallback font.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to fix INP (slow interactions)</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>INP problems almost always come from JavaScript keeping the browser's main thread busy. Any task that runs longer than 50 milliseconds is called a long task, and while it runs the browser cannot respond to the user. Your goal is fewer, shorter tasks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Audit third-party scripts.</strong> Chat widgets, heatmaps, social embeds and duplicate analytics tags are common culprits. Remove what you do not use.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Delay what is not needed immediately.</strong> Load chat widgets and similar tools after user interaction or a few seconds after load. Many caching plugins have a "delay JavaScript execution" option; test it carefully, as it can break some features.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Trim plugins.</strong> Each WordPress plugin may add its own scripts to every page. Deactivate plugins one by one on a staging copy and re-test to find the heavy ones.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Break up long tasks</strong> (for developers). Split heavy work into smaller chunks and yield to the main thread between them.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Keep the DOM lean.</strong> Deeply nested page-builder layouts take longer to update after every interaction.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to fix CLS (layout shifts)</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Always set width and height on images and videos</strong> so the browser reserves space before the file arrives. WordPress adds these to editor images, but custom theme code sometimes does not.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Reserve space for ads and embeds.</strong> Give ad slots and embedded content a fixed minimum height so they do not push text down when they load. This matters a lot once you add AdSense.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Avoid injecting banners above content.</strong> Cookie notices and promo bars should overlay the page, not push it down.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Reduce font swapping jumps.</strong> Choose a fallback font with similar size, or use <code>font-display: optional</code> for decorative fonts.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Technical SEO checklist for 2026</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Core Web Vitals only help pages that are crawled and indexed. These basics make sure that happens; recheck them every quarter and after any redesign or migration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>HTTPS everywhere.</strong> Every page should load over HTTPS, and HTTP versions should 301-redirect to the HTTPS version. Check for mixed-content warnings in the browser console.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Mobile-friendly design.</strong> Google uses the mobile version of your site for indexing. Test key pages in Chrome DevTools device mode: text should be readable without zooming, buttons easy to tap, and no sideways scrolling.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>XML sitemap.</strong> WordPress creates one at /wp-sitemap.xml, and SEO plugins such as Yoast or Rank Math provide their own. Include only canonical, indexable URLs that return a 200 status, and submit it in Search Console.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>robots.txt.</strong> Use it to stop crawling of low-value areas, not to hide pages from Google. A blocked URL can still be indexed if other sites link to it. To keep a page out of results, use a noindex tag and let Google crawl it so it can see that tag.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Canonical tags.</strong> Each page should have a self-referencing canonical, and duplicates (tracking parameters, print versions, sorted product lists) should point to the main version.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Correct status codes.</strong> Deleted pages should return a real 404 or 410, and moved pages a 301 redirect to the closest relevant page.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Internal linking.</strong> Every important page should be reachable within a few clicks from the homepage, with descriptive anchor text. Pages with no internal links pointing to them (orphan pages) are easy for crawlers to miss.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Index coverage.</strong> Review the Pages report in Search Console monthly, and use URL Inspection on new or updated pages to confirm Google can render them.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">404s vs soft 404s</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A soft 404 happens when a page shows "not found" or almost no content but the server still returns a 200 (OK) status. Google may flag these in Search Console because they waste crawling and confuse indexing. Common causes are empty category or tag pages, out-of-stock product pages with nothing on them, and redirecting every deleted URL to the homepage.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Return a proper 404 or 410 for content that is genuinely gone, add useful content to thin pages you want to keep, or redirect to a closely related page. A 404 is not a penalty; it is the honest answer for a missing page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Crawl budget: who really needs to worry</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Crawl budget is the number of URLs Googlebot can and wants to crawl on your site in a given period. Google's own documentation says it is mainly a concern for very large sites (its guidance talks about sites with roughly a million or more unique pages) and for medium-to-large sites whose content changes very frequently, such as daily. If you run a blog or business site with a few hundred pages, new pages are usually crawled quickly as long as they are linked and in your sitemap.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For large sites, such as stores with faceted navigation, the priorities are reducing duplicate filter and parameter URLs, fixing redirect chains, keeping the server fast, and blocking useless URL patterns in robots.txt. Check Googlebot's activity in Search Console under Settings, then Crawl stats.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="pdm-callout"><h4>✅ Checklist</h4><p>HTTPS with redirects, mobile-friendly layout, clean XML sitemap submitted, robots.txt not blocking CSS/JS or important pages, self-referencing canonicals, real 404s and 301s, no orphan pages, and the Search Console Pages report reviewed monthly.</p></div>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Common mistakes to avoid</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Chasing a 100 Lighthouse score.</strong> The lab score is a diagnostic tool. What counts is field data passing the thresholds for real visitors.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Testing only on desktop.</strong> Many visitors browse on mid-range phones, and mobile results are usually the weaker ones.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Stacking optimisation plugins.</strong> Running two caching or minification plugins together often causes conflicts and broken layouts. Pick one and configure it well.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Redirecting all old URLs to the homepage.</strong> Google often treats these as soft 404s. Redirect to the most relevant page or let the URL return a 404.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Frequently asked questions</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">What is a good INP score?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Google considers INP of 200 milliseconds or less good, between 200 and 500 milliseconds needs improvement, and above 500 milliseconds poor. The score is judged at the 75th percentile of visits, so most of your real users need a responsive experience, not just the fastest ones.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Do Core Web Vitals affect Google rankings?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>They are part of Google's page experience signals, but relevance and content quality matter much more. Passing will not lift a weak page to the top, though a better experience helps visitors stay and convert.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Why does Search Console say "not enough data" for Core Web Vitals?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Field data only appears once enough real Chrome users have visited your pages, which new or low-traffic sites often have not. Meanwhile, use Lighthouse and Chrome DevTools to find and fix issues.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Does a small website need to worry about crawl budget?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Usually not. Crawl budget mainly matters for very large or very frequently updated sites. For a small site, focus on internal links, a clean sitemap and good content; if pages are not indexed, the cause is more often quality or duplication than crawl budget.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Conclusion: your next step</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Open PageSpeed Insights, test your homepage and your most visited article on mobile, and note which of LCP, INP or CLS fails. Fix the biggest problem first, then work through the technical SEO checklist above. Revisit this Core Web Vitals checklist every quarter, since new plugins, ads and design changes can quietly undo your progress.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Once your foundations are solid, learn how to get your content cited by AI search in our <a href="/generative-engine-optimization-geo-ai-search-ranking-playbook-2026/">Generative Engine Optimization guide</a>, and if you plan to monetise, read the <a href="/how-to-get-google-adsense-approval-2026-checklist/">AdSense approval checklist</a>. Faster pages also convert better, so the <a href="/landing-page-optimization-checklist/">landing page optimization checklist</a> is a natural next read.</p>
+<!-- /wp:paragraph -->
